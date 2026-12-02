@@ -1,0 +1,121 @@
+/* ==========================================================================
+   Movix — Design tokens
+   Every colour, font, radius and spacing value used by the site lives here.
+   Dark is the default theme; light overrides only colour tokens.
+   ========================================================================== */
+
+:root {
+  /* Typography */
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Manrope", var(--font-sans);
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+
+  /* Layout */
+  --container: 1200px;
+  --gutter: clamp(16px, 4vw, 32px);
+  --header-h: 72px;
+  --space-section: clamp(72px, 10vw, 128px);
+
+  /* Shape */
+  --radius-xs: 6px;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+
+  /* Motion */
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --t-fast: 150ms;
+  --t-base: 250ms;
+  --t-slow: 600ms;
+}
+
+/* ---------- Dark theme (default) ---------- */
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --color-bg: #0a0f1c;
+  --color-bg-alt: #0d1424;
+  --color-surface: #111a2d;
+  --color-surface-2: #172238;
+  --color-border: #1e2a43;
+  --color-border-strong: #2b3a5a;
+
+  --color-text: #e8edf6;
+  --color-text-muted: #a0acc3;
+  --color-text-subtle: #75829d;
+
+  --color-primary: #2bd4a0;
+  --color-primary-hover: #55e0b6;
+  --color-primary-contrast: #03261b;
+  --color-primary-soft: rgba(43, 212, 160, 0.12);
+  --color-primary-line: rgba(43, 212, 160, 0.35);
+
+  --color-amber: #f5b83d;
+  --color-amber-soft: rgba(245, 184, 61, 0.14);
+  --color-red: #f2685e;
+  --color-focus: #7cc4ff;
+
+  --header-bg: rgba(10, 15, 28, 0.78);
+  --grid-line: rgba(148, 163, 196, 0.07);
+  --glow: rgba(43, 212, 160, 0.1);
+  --shadow-md: 0 12px 32px -16px rgba(0, 0, 0, 0.7);
+  --shadow-lg: 0 32px 64px -28px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.02);
+
+  /* Simulation canvas */
+  --sim-ground: #0d1526;
+  --sim-road: #1b2740;
+  --sim-curb: #26344f;
+  --sim-marking: rgba(232, 237, 246, 0.32);
+  --sim-zone: rgba(43, 212, 160, 0.09);
+  --sim-car: #2bd4a0;
+  --sim-car-stopped: #f5b83d;
+  --signal-green: #2bd4a0;
+  --signal-yellow: #f5b83d;
+  --signal-red: #f2685e;
+}
+
+/* ---------- Light theme ---------- */
+[data-theme="light"] {
+  color-scheme: light;
+
+  --color-bg: #f7f9fc;
+  --color-bg-alt: #eef2f8;
+  --color-surface: #ffffff;
+  --color-surface-2: #f2f5fa;
+  --color-border: #dde4ee;
+  --color-border-strong: #c6d1e1;
+
+  --color-text: #0d1526;
+  --color-text-muted: #4a5670;
+  --color-text-subtle: #677390;
+
+  --color-primary: #087a5b;
+  --color-primary-hover: #066649;
+  --color-primary-contrast: #ffffff;
+  --color-primary-soft: rgba(8, 122, 91, 0.09);
+  --color-primary-line: rgba(8, 122, 91, 0.32);
+
+  --color-amber: #b77a06;
+  --color-amber-soft: rgba(214, 145, 10, 0.12);
+  --color-red: #c93c32;
+  --color-focus: #1d6fd8;
+
+  --header-bg: rgba(247, 249, 252, 0.85);
+  --grid-line: rgba(13, 21, 38, 0.05);
+  --glow: rgba(8, 122, 91, 0.07);
+  --shadow-md: 0 12px 28px -18px rgba(13, 21, 38, 0.28);
+  --shadow-lg: 0 30px 60px -32px rgba(13, 21, 38, 0.35), 0 0 0 1px rgba(13, 21, 38, 0.02);
+
+  --sim-ground: #e6ecf4;
+  --sim-road: #3a465b;
+  --sim-curb: #c9d3e1;
+  --sim-marking: rgba(255, 255, 255, 0.55);
+  --sim-zone: rgba(43, 212, 160, 0.16);
+  --sim-car: #2bd4a0;
+  --sim-car-stopped: #f5b83d;
+  --signal-green: #2bd4a0;
+  --signal-yellow: #f5b83d;
+  --signal-red: #f2685e;
+}

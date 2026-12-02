@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Sem conversao a esquerda: NS e LO sao fases realmente compativeis. -->
+<connections>
+    <delete from="N_C" to="C_E"/>
+    <delete from="S_C" to="C_W"/>
+    <delete from="E_C" to="C_S"/>
+    <delete from="W_C" to="C_N"/>
+</connections>

@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Movix — Semáforos inteligentes para cidades que fluem</title>
+  <meta name="description" content="A Movix usa inteligência artificial e aprendizado por reforço para controlar semáforos em tempo real, adaptando-se ao fluxo de veículos e tornando a mobilidade urbana mais eficiente.">
+  <meta name="theme-color" content="#0A0F1C">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Movix — Semáforos inteligentes para cidades que fluem">
+  <meta property="og:description" content="A Movix usa inteligência artificial e aprendizado por reforço para controlar semáforos em tempo real, adaptando-se ao fluxo de veículos e tornando a mobilidade urbana mais eficiente.">
+  <meta property="og:locale" content="pt_BR">
+
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+
+  <!-- Applies the saved theme before first paint (dark by default) -->
+  <script src="assets/js/theme-init.js"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@600;700;800&display=swap">
+
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/sections.css">
+
+  <script src="assets/js/core.js" defer></script>
+  <script src="assets/js/locales/pt.js" defer></script>
+  <script src="assets/js/locales/en.js" defer></script>
+  <script src="assets/js/i18n.js" defer></script>
+  <script src="assets/js/theme.js" defer></script>
+  <script src="assets/js/navigation.js" defer></script>
+  <script src="assets/js/reveal.js" defer></script>
+  <script src="assets/js/hierarchy.js" defer></script>
+  <script src="assets/js/traffic-sim.js" defer></script>
+  <script src="assets/js/contact-form.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
+</head>
+<body>
+  <!-- ================================================================
+       Icon sprite — reference with <svg class="icon"><use href="#i-name"/></svg>
+       ================================================================ -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+    <symbol id="i-login" viewBox="0 0 24 24"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4v16l13-8Z"/></symbol>
+    <symbol id="i-restart" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+    <symbol id="i-hourglass" viewBox="0 0 24 24"><path d="M5 22h14M5 2h14M17 22v-4.17a2 2 0 0 0-.59-1.42L12 12l-4.41 4.41A2 2 0 0 0 7 17.83V22M7 2v4.17a2 2 0 0 0 .59 1.42L12 12l4.41-4.41A2 2 0 0 0 17 6.17V2"/></symbol>
+    <symbol id="i-trending-up" viewBox="0 0 24 24"><path d="m22 7-8.5 8.5-5-5L2 17"/><path d="M16 7h6v6"/></symbol>
+    <symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/></symbol>
+    <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></symbol>
+    <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6.5L4.6 18.8A1.5 1.5 0 0 0 5.9 21h12.2a1.5 1.5 0 0 0 1.3-2.2L14 9.5V3M7.5 15h9"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 2 10 5-10 5L2 7l10-5Z"/><path d="m2 17 10 5 10-5M2 12l10 5 10-5"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-split" viewBox="0 0 24 24"><path d="M16 3h5v5M8 3H3v5M12 22v-8.3a4 4 0 0 0-1.17-2.87L3 3M15 9l6-6"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol>
+    <symbol id="i-repeat" viewBox="0 0 24 24"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14M7 22l-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+    <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></symbol>
+    <symbol id="i-bus" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="15" rx="2"/><path d="M4 11h16M8 18v3M16 18v3"/><circle cx="8" cy="14.5" r=".5"/><circle cx="16" cy="14.5" r=".5"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 16v-4M12 16V8M17 16V5"/></symbol>
+    <symbol id="i-expand" viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></symbol>
+    <symbol id="i-landmark" viewBox="0 0 24 24"><path d="M3 22h18M6 18v-7M10 18v-7M14 18v-7M18 18v-7M12 2l8 5H4l8-5Z"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></symbol>
+    <symbol id="i-git-branch" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M6 9v6M18 9a9 9 0 0 1-9 9"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></symbol>
+    <symbol id="i-message" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></symbol>
+    <symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></symbol>
+  </svg>
+
+  <a class="skip-link" href="#main" data-i18n="skip">Pular para o conteúdo</a>
+
+  <!-- ================================================================
+       Header
+       ================================================================ -->
+  <header class="site-header" data-header>
+    <div class="container site-header__inner">
+      <a class="brand" href="#top" aria-label="Movix — voltar ao início" data-i18n-attr="aria-label:brand.home">
+        <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true">
+          <rect class="brand__mark-bg" width="32" height="32" rx="9"/>
+          <path class="brand__mark-path" d="M9 22.5V10.5l7 7.5 7-7.5v12"/>
+          <circle class="brand__mark-node" cx="16" cy="18" r="2.8"/>
+        </svg>
+        <span>Movix</span>
+      </a>
+
+      <nav class="site-nav" id="site-nav" aria-label="Navegação principal" data-i18n-attr="aria-label:nav.label" data-nav>
+        <ul class="site-nav__list">
+          <li><a class="site-nav__link" href="#problem" data-i18n="nav.problem">O problema</a></li>
+          <li><a class="site-nav__link" href="#solution" data-i18n="nav.solution">Solução</a></li>
+          <li><a class="site-nav__link" href="#how-it-works" data-i18n="nav.how">Como funciona</a></li>
+          <li><a class="site-nav__link" href="#vision" data-i18n="nav.vision">Visão</a></li>
+          <li><a class="site-nav__link" href="#licensing" data-i18n="nav.licensing">Licenciamento</a></li>
+          <li><a class="site-nav__link" href="#faq" data-i18n="nav.faq">FAQ</a></li>
+        </ul>
+        <div class="site-nav__footer">
+          <a class="btn btn--primary btn--lg btn--block" href="login.html">
+            <svg class="icon" aria-hidden="true"><use href="#i-login"/></svg>
+            <span data-i18n="nav.login">Entrar</span>
+          </a>
+        </div>
+      </nav>
+
+      <div class="site-header__actions">
+        <div class="lang-switch" role="group" aria-label="Idioma" data-i18n-attr="aria-label:nav.language">
+          <button class="lang-switch__btn" type="button" data-lang-option="pt" aria-pressed="true" lang="pt-BR" title="Português">PT</button>
+          <button class="lang-switch__btn" type="button" data-lang-option="en" aria-pressed="false" lang="en" title="English">EN</button>
+        </div>
+
+        <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Ativar tema claro">
+          <svg class="icon icon--sun" aria-hidden="true"><use href="#i-sun"/></svg>
+          <svg class="icon icon--moon" aria-hidden="true"><use href="#i-moon"/></svg>
+        </button>
+
+        <a class="btn btn--primary btn--sm site-header__login" href="login.html">
+          <svg class="icon" aria-hidden="true"><use href="#i-login"/></svg>
+          <span data-i18n="nav.login">Entrar</span>
+        </a>
+
+        <button class="icon-btn nav-toggle" type="button" data-nav-toggle aria-controls="site-nav" aria-expanded="false" aria-label="Abrir menu">
+          <svg class="icon icon--menu" aria-hidden="true"><use href="#i-menu"/></svg>
+          <svg class="icon icon--close" aria-hidden="true"><use href="#i-close"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ================================================================
+         Hero
+         ================================================================ -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="container hero__inner">
+        <div class="hero__content">
+          <p class="eyebrow">
+            <span class="eyebrow__dot" aria-hidden="true"></span>
+            <span data-i18n="hero.eyebrow">Gestão de tráfego com inteligência artificial</span>
+          </p>
+          <h1 class="hero__title" id="hero-title" data-i18n-html="hero.title">Semáforos que decidem.<br><span class="text-accent">Cidades que fluem.</span></h1>
+          <p class="hero__lead" data-i18n="hero.lead">A Movix substitui tempos fixos por decisões em tempo real. Nossa IA observa a quantidade de veículos em cada via e escolhe a melhor fase do semáforo, aprendendo a reduzir filas e tempo de espera.</p>
+
+          <div class="hero__actions">
+            <a class="btn btn--primary btn--lg" href="#contact">
+              <span data-i18n="hero.ctaPrimary">Solicitar apresentação</span>
+              <svg class="icon icon--arrow" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+            </a>
+            <a class="btn btn--secondary btn--lg" href="#how-it-works" data-i18n="hero.ctaSecondary">Ver como funciona</a>
+          </div>
+
+          <ul class="hero__facts">
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="hero.fact1">Aprendizado por reforço (PPO)</span></li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="hero.fact2">Validado no simulador SUMO</span></li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="hero.fact3">Arquitetura pensada para a cidade inteira</span></li>
+          </ul>
+        </div>
+
+        <div class="hero__visual">
+          <figure class="sim-card" data-sim>
+            <div class="sim-card__header">
+              <div class="sim-card__title">
+                <span class="live-dot" aria-hidden="true"></span>
+                <span data-i18n="sim.title">Interseção em tempo real</span>
+              </div>
+              <span class="badge" data-i18n="sim.badge">Simulação ilustrativa</span>
+            </div>
+
+            <div class="segmented" role="group" aria-label="Modo de controle do semáforo" data-i18n-attr="aria-label:sim.modeLabel">
+              <button class="segmented__btn" type="button" data-sim-mode="fixed" aria-pressed="false" data-i18n="sim.fixed">Tempo fixo</button>
+              <button class="segmented__btn" type="button" data-sim-mode="adaptive" aria-pressed="true" data-i18n="sim.adaptive">Movix (adaptativo)</button>
+            </div>
+
+            <div class="sim-card__stage">
+              <canvas class="sim-card__canvas" data-sim-canvas role="img"
+                aria-label="Animação de um cruzamento com quatro vias, mostrando veículos em movimento, veículos parados e o estado de cada semáforo."
+                data-i18n-attr="aria-label:sim.canvasLabel"></canvas>
+              <div class="sim-card__controls">
+                <button class="icon-btn icon-btn--sm" type="button" data-sim-toggle aria-label="Pausar simulação">
+                  <svg class="icon icon--pause" aria-hidden="true"><use href="#i-pause"/></svg>
+                  <svg class="icon icon--play" aria-hidden="true"><use href="#i-play"/></svg>
+                </button>
+                <button class="icon-btn icon-btn--sm" type="button" data-sim-reset aria-label="Reiniciar simulação" title="Reiniciar simulação" data-i18n-attr="aria-label:sim.reset;title:sim.reset">
+                  <svg class="icon" aria-hidden="true"><use href="#i-restart"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <ul class="sim-legend">
+              <li class="sim-legend__item"><span class="sim-legend__swatch sim-legend__swatch--moving" aria-hidden="true"></span><span data-i18n="sim.legendMoving">Em movimento</span></li>
+              <li class="sim-legend__item"><span class="sim-legend__swatch sim-legend__swatch--stopped" aria-hidden="true"></span><span data-i18n="sim.legendStopped">Parado</span></li>
+              <li class="sim-legend__item"><span class="sim-legend__swatch sim-legend__swatch--zone" aria-hidden="true"></span><span data-i18n="sim.legendZone">Zona de detecção</span></li>
+            </ul>
+
+            <dl class="sim-metrics">
+              <div class="sim-metric">
+                <dt class="sim-metric__label" data-i18n="sim.waitFixed">Espera média · tempo fixo</dt>
+                <dd>
+                  <span class="sim-metric__value" data-sim-wait="fixed">—</span>
+                  <span class="sim-metric__bar" aria-hidden="true"><span class="sim-metric__bar-fill sim-metric__bar-fill--fixed" data-sim-bar="fixed"></span></span>
+                </dd>
+              </div>
+              <div class="sim-metric">
+                <dt class="sim-metric__label" data-i18n="sim.waitAdaptive">Espera média · Movix</dt>
+                <dd>
+                  <span class="sim-metric__value" data-sim-wait="adaptive">—</span>
+                  <span class="sim-metric__bar" aria-hidden="true"><span class="sim-metric__bar-fill sim-metric__bar-fill--adaptive" data-sim-bar="adaptive"></span></span>
+                </dd>
+              </div>
+              <div class="sim-metric sim-metric--stopped">
+                <dt class="sim-metric__label" data-i18n="sim.stopped">Veículos parados agora</dt>
+                <dd class="sim-metric__value" data-sim-stopped>0</dd>
+              </div>
+            </dl>
+
+            <figcaption class="sim-card__note" data-i18n="sim.note">Visualização simplificada: os dois modos recebem exatamente o mesmo fluxo de veículos. O agente real da Movix é treinado com PPO no simulador SUMO.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         Problem
+         ================================================================ -->
+    <section class="section section--alt" id="problem" aria-labelledby="problem-title">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow" data-i18n="problem.eyebrow">O problema</p>
+          <h2 class="section-title" id="problem-title" data-i18n="problem.title">O trânsito muda a cada minuto. A maioria dos semáforos, não.</h2>
+          <p class="section-lead" data-i18n="problem.lead">Grande parte dos semáforos ainda opera com planos de tempo fixo, definidos a partir de contagens feitas no passado. Quando o fluxo real foge do previsto, toda a cidade paga a conta.</p>
+        </div>
+
+        <div class="problem-grid">
+          <article class="card" data-reveal style="--i:0">
+            <div class="icon-tile icon-tile--amber"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg></div>
+            <h3 class="card__title" data-i18n="problem.card1Title">Tempos fixos, ruas dinâmicas</h3>
+            <p class="card__text" data-i18n="problem.card1Text">Ciclos programados não percebem acidentes, eventos, obras ou picos fora do horário previsto. O plano continua o mesmo, mesmo quando a rua já mudou.</p>
+          </article>
+          <article class="card" data-reveal style="--i:1">
+            <div class="icon-tile icon-tile--amber"><svg class="icon" aria-hidden="true"><use href="#i-hourglass"/></svg></div>
+            <h3 class="card__title" data-i18n="problem.card2Title">Espera sem motivo</h3>
+            <p class="card__text" data-i18n="problem.card2Text">Motoristas, ônibus e veículos de emergência param no vermelho enquanto a via transversal está vazia. Cada segundo perdido se multiplica por milhares de pessoas.</p>
+          </article>
+          <article class="card" data-reveal style="--i:2">
+            <div class="icon-tile icon-tile--amber"><svg class="icon" aria-hidden="true"><use href="#i-trending-up"/></svg></div>
+            <h3 class="card__title" data-i18n="problem.card3Title">Custos que se acumulam</h3>
+            <p class="card__text" data-i18n="problem.card3Text">Horas improdutivas, combustível desperdiçado, mais emissões e um transporte público menos previsível. Um custo invisível pago todos os dias.</p>
+          </article>
+        </div>
+
+        <div class="callout" data-reveal>
+          <div class="callout__signal" aria-hidden="true">
+            <span class="callout__lamp callout__lamp--red"></span>
+            <span class="callout__lamp"></span>
+            <span class="callout__lamp"></span>
+          </div>
+          <p class="callout__text" data-i18n-html="problem.quote">Imagine esperar no sinal vermelho enquanto a via à frente está completamente vazia. Agora imagine uma cidade inteira onde os semáforos <strong>tomam decisões mais inteligentes.</strong></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         Solution
+         ================================================================ -->
+    <section class="section" id="solution" aria-labelledby="solution-title">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow" data-i18n="solution.eyebrow">A solução</p>
+          <h2 class="section-title" id="solution-title" data-i18n="solution.title">Um controlador que aprende com o próprio trânsito</h2>
+          <p class="section-lead" data-i18n="solution.lead">Nosso MVP é um controlador inteligente de semáforos desenvolvido em Java. Em vez de seguir um cronograma, ele usa aprendizado por reforço para decidir, a cada momento, qual fase do semáforo atende melhor a interseção.</p>
+        </div>
+
+        <div class="solution-layout">
+          <div class="feature-grid">
+            <article class="card" data-reveal style="--i:0">
+              <div class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#i-zap"/></svg></div>
+              <h3 class="card__title" data-i18n="solution.f1Title">Decisões em tempo real</h3>
+              <p class="card__text" data-i18n="solution.f1Text">Cada mudança de fase considera as condições atuais da interseção, como a quantidade de veículos aguardando em cada via.</p>
+            </article>
+            <article class="card" data-reveal style="--i:1">
+              <div class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#i-cpu"/></svg></div>
+              <h3 class="card__title" data-i18n="solution.f2Title">Aprendizado por reforço (PPO)</h3>
+              <p class="card__text" data-i18n="solution.f2Text">Usamos o Proximal Policy Optimization, um algoritmo estável e amplamente adotado, para treinar o agente a reduzir filas e tempo de espera.</p>
+            </article>
+            <article class="card" data-reveal style="--i:2">
+              <div class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#i-flask"/></svg></div>
+              <h3 class="card__title" data-i18n="solution.f3Title">Testado sem riscos</h3>
+              <p class="card__text" data-i18n="solution.f3Text">Todo o aprendizado acontece no SUMO, um simulador de tráfego, antes de qualquer contato com ruas reais.</p>
+            </article>
+            <article class="card" data-reveal style="--i:3">
+              <div class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg></div>
+              <h3 class="card__title" data-i18n="solution.f4Title">Pensado para escalar</h3>
+              <p class="card__text" data-i18n="solution.f4Text">A arquitetura foi projetada para evoluir de uma única interseção para corredores, regiões e, por fim, a cidade inteira.</p>
+            </article>
+          </div>
+
+          <div class="card compare" data-reveal style="--i:2">
+            <h3 class="compare__title" data-i18n="compare.title">Tempo fixo × Movix</h3>
+            <table class="compare__table">
+              <caption class="visually-hidden" data-i18n="compare.caption">Comparação entre semáforos de tempo fixo e o controle adaptativo da Movix</caption>
+              <thead>
+                <tr>
+                  <th scope="col"><span class="visually-hidden" data-i18n="compare.criterion">Critério</span></th>
+                  <th scope="col" data-i18n="compare.fixed">Tempo fixo</th>
+                  <th scope="col" class="compare__movix">Movix</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row" data-i18n="compare.row1">Base da decisão</th>
+                  <td data-i18n="compare.row1Fixed">Cronograma pré-definido</td>
+                  <td class="compare__movix" data-i18n="compare.row1Movix">Condições atuais do tráfego</td>
+                </tr>
+                <tr>
+                  <th scope="row" data-i18n="compare.row2">Reação a imprevistos</th>
+                  <td data-i18n="compare.row2Fixed">Só após reprogramação manual</td>
+                  <td class="compare__movix" data-i18n="compare.row2Movix">A cada nova decisão do agente</td>
+                </tr>
+                <tr>
+                  <th scope="row" data-i18n="compare.row3">Evolução</th>
+                  <td data-i18n="compare.row3Fixed">Depende de novos estudos de campo</td>
+                  <td class="compare__movix" data-i18n="compare.row3Movix">Política refinada com treinamento</td>
+                </tr>
+                <tr>
+                  <th scope="row" data-i18n="compare.row4">Escala</th>
+                  <td data-i18n="compare.row4Fixed">Cruzamentos isolados</td>
+                  <td class="compare__movix" data-i18n="compare.row4Movix">Rede coordenada e hierárquica</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         How it works
+         ================================================================ -->
+    <section class="section section--alt" id="how-it-works" aria-labelledby="how-title">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow" data-i18n="how.eyebrow">Como funciona</p>
+          <h2 class="section-title" id="how-title" data-i18n="how.title">Observar, decidir, aprender</h2>
+          <p class="section-lead" data-i18n="how.lead">O agente da Movix segue o ciclo do aprendizado por reforço. Durante o treinamento, cada decisão gera um retorno que ensina o sistema a agir melhor na próxima vez.</p>
+        </div>
+
+        <ol class="steps">
+          <li class="step" data-reveal style="--i:0">
+            <div class="step__head">
+              <div class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg></div>
+              <span class="step__index">01</span>
+              <span class="step__line" aria-hidden="true"></span>
+            </div>
+            <h3 class="step__title" data-i18n="how.step1Title">Observar</h3>
+            <p class="step__text" data-i18n="how.step1Text">O agente lê o estado da interseção: veículos aguardando, tamanho das filas e a fase atual de cada semáforo.</p>
+          </li>
+          <li class="step" data-reveal style="--i:1">
+            <div class="step__head">
+              <div class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#i-split"/></svg></div>
+              <span class="step__index">02</span>
+              <span class="step__line" aria-hidden="true"></span>
+            </div>
+            <h3 class="step__title" data-i18n="how.step2Title">Decidir</h3>
+            <p class="step__text" data-i18n="how.step2Text">Com base nesse estado, a política escolhe a próxima ação do semáforo, como manter a fase atual ou alternar para outra.</p>
+          </li>
+          <li class="step" data-reveal style="--i:2">
+            <div class="step__head">
+              <div class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#i-target"/></svg></div>
+              <span class="step__index">03</span>
+              <span class="step__line" aria-hidden="true"></span>
+            </div>
+            <h3 class="step__title" data-i18n="how.step3Title">Receber feedback</h3>
+            <p class="step__text" data-i18n="how.step3Text">No treinamento, cada ação recebe uma recompensa, que é maior quando as filas e o tempo de espera diminuem.</p>
+          </li>
+          <li class="step" data-reveal style="--i:3">
+            <div class="step__head">
+              <div class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#i-repeat"/></svg></div>
+              <span class="step__index">04</span>
+              <span class="step__line" aria-hidden="true"></span>
+            </div>
+            <h3 class="step__title" data-i18n="how.step4Title">Aprender</h3>
+            <p class="step__text" data-i18n="how.step4Text">O PPO ajusta a política aos poucos. Com o tempo, o agente descobre estratégias eficientes para gerenciar o tráfego.</p>
+          </li>
+        </ol>
+
+        <p class="loop-note" data-reveal>
+          <svg class="icon" aria-hidden="true"><use href="#i-repeat"/></svg>
+          <span data-i18n="how.loop">O ciclo se repete milhares de vezes durante o treinamento, refinando a política a cada iteração.</span>
+        </p>
+
+        <div class="card lab" data-reveal>
+          <div>
+            <h3 class="lab__title" data-i18n="how.labTitle">Um laboratório seguro: o simulador SUMO</h3>
+            <p class="lab__text" data-i18n="how.labText">Treinamos e avaliamos o agente em um ambiente controlado, criado no SUMO (Simulation of Urban MObility). Assim, podemos testar cenários diversos, como horários de pico e mudanças repentinas de demanda, sem afetar o trânsito real.</p>
+          </div>
+          <div>
+            <p class="lab__stack-label" data-i18n="how.stackLabel">Base tecnológica do MVP</p>
+            <ul class="chip-list">
+              <li class="chip"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg>Java</li>
+              <li class="chip"><svg class="icon" aria-hidden="true"><use href="#i-cpu"/></svg><span data-i18n="how.chipRl">Aprendizado por reforço</span></li>
+              <li class="chip"><svg class="icon" aria-hidden="true"><use href="#i-git-branch"/></svg>PPO</li>
+              <li class="chip"><svg class="icon" aria-hidden="true"><use href="#i-flask"/></svg>SUMO</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         Vision
+         ================================================================ -->
+    <section class="section" id="vision" aria-labelledby="vision-title">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow" data-i18n="vision.eyebrow">Nossa visão</p>
+          <h2 class="section-title" id="vision-title" data-i18n="vision.title">De uma interseção inteligente a uma cidade inteligente</h2>
+          <p class="section-lead" data-i18n="vision.lead">Controlar um cruzamento é só o começo. Nossa visão de longo prazo é uma rede hierárquica de semáforos inteligentes, em que diferentes níveis de inteligência trabalham juntos.</p>
+        </div>
+
+        <div class="vision-layout" data-hierarchy>
+          <ol class="levels" data-reveal>
+            <li>
+              <button class="level" type="button" data-level-trigger="1" aria-pressed="true">
+                <span class="level__num">N1</span>
+                <span class="level__body">
+                  <span class="level__title"><span data-i18n="vision.l1Title">Interseção</span><span class="badge badge--primary" data-i18n="vision.current">MVP atual</span></span>
+                  <span class="level__text" data-i18n="vision.l1Text">Agentes de IA controlam cada cruzamento individualmente, reagindo às filas locais.</span>
+                </span>
+              </button>
+            </li>
+            <li>
+              <button class="level" type="button" data-level-trigger="2" aria-pressed="false">
+                <span class="level__num">N2</span>
+                <span class="level__body">
+                  <span class="level__title" data-i18n="vision.l2Title">Zona</span>
+                  <span class="level__text" data-i18n="vision.l2Text">Gestores coordenam grupos de interseções vizinhas, evitando que as filas se propaguem e criando ondas verdes.</span>
+                </span>
+              </button>
+            </li>
+            <li>
+              <button class="level" type="button" data-level-trigger="3" aria-pressed="false">
+                <span class="level__num">N3</span>
+                <span class="level__body">
+                  <span class="level__title" data-i18n="vision.l3Title">Região</span>
+                  <span class="level__text" data-i18n="vision.l3Text">Camadas superiores equilibram o fluxo entre bairros e grandes corredores de tráfego.</span>
+                </span>
+              </button>
+            </li>
+            <li>
+              <button class="level" type="button" data-level-trigger="4" aria-pressed="false">
+                <span class="level__num">N4</span>
+                <span class="level__body">
+                  <span class="level__title" data-i18n="vision.l4Title">Cidade</span>
+                  <span class="level__text" data-i18n="vision.l4Text">Uma visão integrada da mobilidade urbana, conectando todas as regiões em um único sistema.</span>
+                </span>
+              </button>
+            </li>
+          </ol>
+
+          <div class="card hierarchy-card" data-reveal style="--i:1">
+            <svg class="hierarchy-svg" viewBox="0 0 560 350" role="img" aria-labelledby="hierarchy-desc" data-hierarchy-diagram>
+              <title id="hierarchy-desc" data-i18n="vision.diagramLabel">Diagrama da rede hierárquica: interseções coordenadas por zonas, zonas por regiões e regiões pela cidade.</title>
+
+              <!-- Edges (grouped by the child level they connect to) -->
+              <g class="h-group" data-level="3">
+                <path class="h-edge" d="M320 40C320 85 220 85 220 130"/>
+                <path class="h-edge" d="M320 40C320 85 420 85 420 130"/>
+              </g>
+              <g class="h-group" data-level="2">
+                <path class="h-edge" d="M220 130C220 175 170 175 170 220"/>
+                <path class="h-edge" d="M220 130C220 175 270 175 270 220"/>
+                <path class="h-edge" d="M420 130C420 175 370 175 370 220"/>
+                <path class="h-edge" d="M420 130C420 175 470 175 470 220"/>
+              </g>
+              <g class="h-group" data-level="1">
+                <path class="h-edge" d="M170 220C170 265 145 265 145 310"/>
+                <path class="h-edge" d="M170 220C170 265 195 265 195 310"/>
+                <path class="h-edge" d="M270 220C270 265 245 265 245 310"/>
+                <path class="h-edge" d="M270 220C270 265 295 265 295 310"/>
+                <path class="h-edge" d="M370 220C370 265 345 265 345 310"/>
+                <path class="h-edge" d="M370 220C370 265 395 265 395 310"/>
+                <path class="h-edge" d="M470 220C470 265 445 265 445 310"/>
+                <path class="h-edge" d="M470 220C470 265 495 265 495 310"/>
+              </g>
+
+              <!-- Level 4 · City -->
+              <g class="h-group" data-level="4">
+                <line class="h-guide" x1="96" y1="40" x2="545" y2="40"/>
+                <text class="h-label" x="8" y="44" data-i18n="vision.l4Title">Cidade</text>
+                <circle class="h-node" cx="320" cy="40" r="22"/>
+                <circle class="h-node-core" cx="320" cy="40" r="7"/>
+              </g>
+
+              <!-- Level 3 · Regions -->
+              <g class="h-group" data-level="3">
+                <line class="h-guide" x1="96" y1="130" x2="545" y2="130"/>
+                <text class="h-label" x="8" y="134" data-i18n="vision.l3Title">Região</text>
+                <circle class="h-node" cx="220" cy="130" r="16"/><circle class="h-node-core" cx="220" cy="130" r="5"/>
+                <circle class="h-node" cx="420" cy="130" r="16"/><circle class="h-node-core" cx="420" cy="130" r="5"/>
+              </g>
+
+              <!-- Level 2 · Zones -->
+              <g class="h-group" data-level="2">
+                <line class="h-guide" x1="96" y1="220" x2="545" y2="220"/>
+                <text class="h-label" x="8" y="224" data-i18n="vision.l2Title">Zona</text>
+                <circle class="h-node" cx="170" cy="220" r="12"/><circle class="h-node-core" cx="170" cy="220" r="4"/>
+                <circle class="h-node" cx="270" cy="220" r="12"/><circle class="h-node-core" cx="270" cy="220" r="4"/>
+                <circle class="h-node" cx="370" cy="220" r="12"/><circle class="h-node-core" cx="370" cy="220" r="4"/>
+                <circle class="h-node" cx="470" cy="220" r="12"/><circle class="h-node-core" cx="470" cy="220" r="4"/>
+              </g>
+
+              <!-- Level 1 · Intersections -->
+              <g class="h-group" data-level="1">
+                <line class="h-guide" x1="96" y1="310" x2="545" y2="310"/>
+                <text class="h-label" x="8" y="314" data-i18n="vision.l1Title">Interseção</text>
+                <rect class="h-node" x="135" y="300" width="20" height="20" rx="5"/><circle class="h-node-core" cx="145" cy="310" r="3"/>
+                <rect class="h-node" x="185" y="300" width="20" height="20" rx="5"/><circle class="h-node-core" cx="195" cy="310" r="3"/>
+                <rect class="h-node" x="235" y="300" width="20" height="20" rx="5"/><circle class="h-node-core" cx="245" cy="310" r="3"/>
+                <rect class="h-node" x="285" y="300" width="20" height="20" rx="5"/><circle class="h-node-core" cx="295" cy="310" r="3"/>
+                <rect class="h-node" x="335" y="300" width="20" height="20" rx="5"/><circle class="h-node-core" cx="345" cy="310" r="3"/>
+                <rect class="h-node" x="385" y="300" width="20" height="20" rx="5"/><circle class="h-node-core" cx="395" cy="310" r="3"/>
+                <rect class="h-node" x="435" y="300" width="20" height="20" rx="5"/><circle class="h-node-core" cx="445" cy="310" r="3"/>
+                <rect class="h-node" x="485" y="300" width="20" height="20" rx="5"/><circle class="h-node-core" cx="495" cy="310" r="3"/>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         Benefits
+         ================================================================ -->
+    <section class="section section--alt" id="benefits" aria-labelledby="benefits-title">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow" data-i18n="benefits.eyebrow">Benefícios</p>
+          <h2 class="section-title" id="benefits-title" data-i18n="benefits.title">Valor para quem governa e para quem circula</h2>
+          <p class="section-lead" data-i18n="benefits.lead">Uma mobilidade mais eficiente gera impacto direto na qualidade de vida, no meio ambiente e na gestão pública.</p>
+        </div>
+
+        <div class="benefit-grid" data-reveal>
+          <article class="benefit">
+            <div class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg></div>
+            <h3 class="benefit__title" data-i18n="benefits.b1Title">Menos tempo parado</h3>
+            <p class="benefit__text" data-i18n="benefits.b1Text">Fases ajustadas à demanda real reduzem filas e esperas desnecessárias nos cruzamentos.</p>
+          </article>
+          <article class="benefit">
+            <div class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#i-leaf"/></svg></div>
+            <h3 class="benefit__title" data-i18n="benefits.b2Title">Menos emissões</h3>
+            <p class="benefit__text" data-i18n="benefits.b2Text">Menos motores em marcha lenta e menos ciclos de frenagem e aceleração significam menos poluentes no ar.</p>
+          </article>
+          <article class="benefit">
+            <div class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#i-bus"/></svg></div>
+            <h3 class="benefit__title" data-i18n="benefits.b3Title">Transporte público mais previsível</h3>
+            <p class="benefit__text" data-i18n="benefits.b3Text">Um fluxo mais estável ajuda ônibus e serviços essenciais a cumprir horários e trajetos.</p>
+          </article>
+          <article class="benefit">
+            <div class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#i-chart"/></svg></div>
+            <h3 class="benefit__title" data-i18n="benefits.b4Title">Decisões baseadas em dados</h3>
+            <p class="benefit__text" data-i18n="benefits.b4Text">Informações agregadas de fluxo apoiam o planejamento urbano e a priorização de investimentos públicos.</p>
+          </article>
+          <article class="benefit">
+            <div class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></div>
+            <h3 class="benefit__title" data-i18n="benefits.b5Title">Implantação gradual</h3>
+            <p class="benefit__text" data-i18n="benefits.b5Text">Comece por uma interseção ou um corredor piloto e expanda conforme os resultados forem comprovados.</p>
+          </article>
+          <article class="benefit">
+            <div class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></div>
+            <h3 class="benefit__title" data-i18n="benefits.b6Title">Infraestrutura aproveitada</h3>
+            <p class="benefit__text" data-i18n="benefits.b6Text">A proposta é integrar a inteligência da Movix aos controladores existentes, reduzindo custos de substituição.</p>
+          </article>
+        </div>
+
+        <p class="benefits-note" data-i18n="benefits.note">Benefícios esperados com base nos objetivos do sistema. Os resultados serão quantificados nas próximas fases de validação.</p>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         Roadmap
+         ================================================================ -->
+    <section class="section" id="roadmap" aria-labelledby="roadmap-title">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow" data-i18n="roadmap.eyebrow">Roadmap</p>
+          <h2 class="section-title" id="roadmap-title" data-i18n="roadmap.title">Do protótipo à cidade</h2>
+          <p class="section-lead" data-i18n="roadmap.lead">Uma ideia não basta: começamos construindo algo real. Este é o caminho que planejamos percorrer.</p>
+        </div>
+
+        <ol class="roadmap">
+          <li class="milestone milestone--current" data-reveal style="--i:0">
+            <span class="milestone__marker" aria-hidden="true"></span>
+            <span class="milestone__phase" data-i18n="roadmap.p1Phase">Fase 1</span>
+            <span class="badge badge--primary" data-i18n="roadmap.statusCurrent">Em andamento</span>
+            <h3 class="milestone__title" data-i18n="roadmap.p1Title">MVP de interseção</h3>
+            <p class="milestone__text" data-i18n="roadmap.p1Text">Controlador inteligente de um cruzamento, desenvolvido em Java, treinado com PPO e integrado ao SUMO.</p>
+          </li>
+          <li class="milestone" data-reveal style="--i:1">
+            <span class="milestone__marker" aria-hidden="true"></span>
+            <span class="milestone__phase" data-i18n="roadmap.p2Phase">Fase 2</span>
+            <span class="badge" data-i18n="roadmap.statusNext">Próximo passo</span>
+            <h3 class="milestone__title" data-i18n="roadmap.p2Title">Coordenação entre interseções</h3>
+            <p class="milestone__text" data-i18n="roadmap.p2Text">Múltiplos agentes e gestores de zona coordenando cruzamentos vizinhos em simulação.</p>
+          </li>
+          <li class="milestone" data-reveal style="--i:2">
+            <span class="milestone__marker" aria-hidden="true"></span>
+            <span class="milestone__phase" data-i18n="roadmap.p3Phase">Fase 3</span>
+            <span class="badge" data-i18n="roadmap.statusPlanned">Planejado</span>
+            <h3 class="milestone__title" data-i18n="roadmap.p3Title">Projeto piloto</h3>
+            <p class="milestone__text" data-i18n="roadmap.p3Text">Implantação controlada em um corredor real, em parceria com um município, com monitoramento e métricas de impacto.</p>
+          </li>
+          <li class="milestone" data-reveal style="--i:3">
+            <span class="milestone__marker" aria-hidden="true"></span>
+            <span class="milestone__phase" data-i18n="roadmap.p4Phase">Fase 4</span>
+            <span class="badge" data-i18n="roadmap.statusVision">Visão</span>
+            <h3 class="milestone__title" data-i18n="roadmap.p4Title">Escala urbana</h3>
+            <p class="milestone__text" data-i18n="roadmap.p4Text">Plataforma hierárquica completa, coordenando regiões e cidades inteiras.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         Licensing
+         ================================================================ -->
+    <section class="section section--alt" id="licensing" aria-labelledby="licensing-title">
+      <div class="container">
+        <div class="section-head section-head--center" data-reveal>
+          <p class="eyebrow" data-i18n="licensing.eyebrow">Licenciamento</p>
+          <h2 class="section-title" id="licensing-title" data-i18n="licensing.title">Modelos flexíveis para cada esfera de governo</h2>
+          <p class="section-lead" data-i18n="licensing.lead">A Movix é oferecida por meio de licenças de uso, por aquisição ou por assinatura, e pode ser implantada em cidades e regiões de qualquer lugar do mundo.</p>
+          <ul class="audience-list">
+            <li class="chip"><svg class="icon" aria-hidden="true"><use href="#i-landmark"/></svg><span data-i18n="licensing.municipal">Prefeituras</span></li>
+            <li class="chip"><svg class="icon" aria-hidden="true"><use href="#i-landmark"/></svg><span data-i18n="licensing.state">Governos estaduais</span></li>
+            <li class="chip"><svg class="icon" aria-hidden="true"><use href="#i-landmark"/></svg><span data-i18n="licensing.national">Governos nacionais</span></li>
+          </ul>
+        </div>
+
+        <div class="plans">
+          <article class="card plan" data-reveal style="--i:0">
+            <div class="plan__top">
+              <span class="plan__audience" data-i18n="licensing.pilotAudience">Para validar resultados</span>
+            </div>
+            <h3 class="plan__name" data-i18n="licensing.pilotName">Programa Piloto</h3>
+            <p class="plan__desc" data-i18n="licensing.pilotDesc">Implantação em um corredor ou conjunto reduzido de interseções, com prazo definido e avaliação de impacto.</p>
+            <ul class="plan__features">
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="licensing.pilotF1">Escopo limitado e controlado</span></li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="licensing.pilotF2">Calibração com dados locais</span></li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="licensing.pilotF3">Relatório de resultados</span></li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="licensing.pilotF4">Conversão para licença completa</span></li>
+            </ul>
+            <div class="plan__footer">
+              <p class="plan__price-label" data-i18n="licensing.priceLabel">Investimento</p>
+              <p class="plan__price" data-i18n="licensing.price">Sob consulta</p>
+              <a class="btn btn--secondary btn--block" href="#contact" data-i18n="licensing.cta">Falar com a equipe</a>
+            </div>
+          </article>
+
+          <article class="card plan plan--featured" data-reveal style="--i:1">
+            <div class="plan__top">
+              <span class="plan__audience" data-i18n="licensing.subAudience">Para prefeituras</span>
+              <span class="badge badge--primary" data-i18n="licensing.subBadge">Mais flexível</span>
+            </div>
+            <h3 class="plan__name" data-i18n="licensing.subName">Assinatura</h3>
+            <p class="plan__desc" data-i18n="licensing.subDesc">Licença de uso recorrente (aluguel), com custos previsíveis e evolução contínua da plataforma.</p>
+            <ul class="plan__features">
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="licensing.subF1">Cobrança anual por interseção</span></li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="licensing.subF2">Atualizações dos modelos de IA</span></li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="licensing.subF3">Painel de monitoramento do tráfego</span></li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="licensing.subF4">Suporte técnico dedicado</span></li>
+            </ul>
+            <div class="plan__footer">
+              <p class="plan__price-label" data-i18n="licensing.priceLabel">Investimento</p>
+              <p class="plan__price" data-i18n="licensing.price">Sob consulta</p>
+              <a class="btn btn--primary btn--block" href="#contact" data-i18n="licensing.cta">Falar com a equipe</a>
+            </div>
+          </article>
+
+          <article class="card plan" data-reveal style="--i:2">
+            <div class="plan__top">
+              <span class="plan__audience" data-i18n="licensing.instAudience">Para estados e países</span>
+            </div>
+            <h3 class="plan__name" data-i18n="licensing.instName">Licença Institucional</h3>
+            <p class="plan__desc" data-i18n="licensing.instDesc">Aquisição de licença de longo prazo para implantações em grande escala, com governança e soberania sobre os dados.</p>
+            <ul class="plan__features">
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="licensing.instF1">Implantação em escala regional ou nacional</span></li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="licensing.instF2">Opção de hospedagem própria (on‑premise)</span></li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="licensing.instF3">Integração com centros de controle</span></li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="licensing.instF4">Capacitação das equipes técnicas</span></li>
+            </ul>
+            <div class="plan__footer">
+              <p class="plan__price-label" data-i18n="licensing.priceLabel">Investimento</p>
+              <p class="plan__price" data-i18n="licensing.price">Sob consulta</p>
+              <a class="btn btn--secondary btn--block" href="#contact" data-i18n="licensing.cta">Falar com a equipe</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         FAQ
+         ================================================================ -->
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <div class="container faq-layout">
+        <div class="faq-aside" data-reveal>
+          <div class="section-head">
+            <p class="eyebrow" data-i18n="faq.eyebrow">Perguntas frequentes</p>
+            <h2 class="section-title" id="faq-title" data-i18n="faq.title">O que gestores públicos costumam perguntar</h2>
+          </div>
+          <div class="card help-card">
+            <h3 class="help-card__title" data-i18n="faq.helpTitle">Ainda tem dúvidas?</h3>
+            <p class="help-card__text" data-i18n="faq.helpText">Nossa equipe pode apresentar a solução em detalhes para a sua instituição.</p>
+            <a class="btn btn--secondary" href="#contact">
+              <span data-i18n="faq.helpCta">Entrar em contato</span>
+              <svg class="icon icon--arrow" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="faq-list" data-reveal style="--i:1">
+          <details class="faq-item">
+            <summary><span data-i18n="faq.q1">A Movix já funciona em ruas reais?</span><svg class="icon" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary>
+            <p class="faq-item__answer" data-i18n="faq.a1">Ainda não. Hoje temos um MVP funcional: um controlador de semáforo com IA, desenvolvido em Java e testado no simulador SUMO. Os próximos passos são a coordenação entre várias interseções e, depois, um projeto piloto com um município parceiro.</p>
+          </details>
+          <details class="faq-item">
+            <summary><span data-i18n="faq.q2">Por que treinar a IA em simulação?</span><svg class="icon" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary>
+            <p class="faq-item__answer" data-i18n="faq.a2">A simulação permite treinar e avaliar o agente em uma enorme variedade de cenários, incluindo picos e situações atípicas, sem qualquer risco para motoristas e pedestres.</p>
+          </details>
+          <details class="faq-item">
+            <summary><span data-i18n="faq.q3">O que é PPO?</span><svg class="icon" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary>
+            <p class="faq-item__answer" data-i18n="faq.a3">Proximal Policy Optimization é um algoritmo de aprendizado por reforço. Ele melhora a política de decisão do agente em pequenos passos controlados, o que torna o treinamento mais estável e confiável.</p>
+          </details>
+          <details class="faq-item">
+            <summary><span data-i18n="faq.q4">Será preciso trocar todos os semáforos?</span><svg class="icon" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary>
+            <p class="faq-item__answer" data-i18n="faq.a4">Nossa proposta é aproveitar ao máximo a infraestrutura existente, integrando a inteligência da Movix aos controladores semafóricos, com implantação gradual por interseção ou corredor.</p>
+          </details>
+          <details class="faq-item">
+            <summary><span data-i18n="faq.q5">E se o sistema falhar?</span><svg class="icon" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary>
+            <p class="faq-item__answer" data-i18n="faq.a5">Segurança é um requisito de projeto: em caso de falha de comunicação ou de sensores, a interseção deve retornar automaticamente a um plano de tempo fixo seguro.</p>
+          </details>
+          <details class="faq-item">
+            <summary><span data-i18n="faq.q6">Quais dados o sistema utiliza?</span><svg class="icon" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary>
+            <p class="faq-item__answer" data-i18n="faq.a6">O sistema trabalha com informações agregadas de tráfego, como contagem de veículos e tamanho das filas. O objetivo é medir o fluxo, não identificar pessoas.</p>
+          </details>
+          <details class="faq-item">
+            <summary><span data-i18n="faq.q7">Como funciona o licenciamento?</span><svg class="icon" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary>
+            <p class="faq-item__answer" data-i18n="faq.a7">Oferecemos licenças por assinatura (aluguel) ou por aquisição de longo prazo, dimensionadas pelo número de interseções e pela esfera de governo. Um programa piloto permite validar os resultados antes da expansão.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         Contact
+         ================================================================ -->
+    <section class="section section--alt" id="contact" aria-labelledby="contact-title">
+      <div class="container">
+        <div class="contact-panel" data-reveal>
+          <div>
+            <div class="section-head">
+              <p class="eyebrow" data-i18n="contact.eyebrow">Contato</p>
+              <h2 class="section-title" id="contact-title" data-i18n="contact.title">Vamos levar a Movix para a sua cidade?</h2>
+              <p class="section-lead" data-i18n="contact.lead">Fale com a nossa equipe para agendar uma apresentação técnica, discutir um projeto piloto ou entender o modelo de licenciamento ideal para a sua instituição.</p>
+            </div>
+            <ul class="contact-points">
+              <li><svg class="icon" aria-hidden="true"><use href="#i-message"/></svg><span data-i18n="contact.point1">Apresentação técnica da solução</span></li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-flask"/></svg><span data-i18n="contact.point2">Estudo de viabilidade para projeto piloto</span></li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg><span data-i18n="contact.point3">Proposta de licenciamento sob medida</span></li>
+            </ul>
+          </div>
+
+          <form class="contact-form" novalidate data-contact-form>
+            <div class="form-grid">
+              <div class="field">
+                <label class="field__label" for="contact-name" data-i18n="form.name">Nome completo</label>
+                <input class="field__control" id="contact-name" name="name" type="text" autocomplete="name" required data-validate aria-describedby="contact-name-error">
+                <p class="field__error" id="contact-name-error"></p>
+              </div>
+              <div class="field">
+                <label class="field__label" for="contact-email" data-i18n="form.email">E-mail institucional</label>
+                <input class="field__control" id="contact-email" name="email" type="email" autocomplete="email" inputmode="email" required data-validate aria-describedby="contact-email-error">
+                <p class="field__error" id="contact-email-error"></p>
+              </div>
+              <div class="field">
+                <label class="field__label" for="contact-org" data-i18n="form.org">Instituição</label>
+                <input class="field__control" id="contact-org" name="organization" type="text" autocomplete="organization" required data-validate aria-describedby="contact-org-error">
+                <p class="field__error" id="contact-org-error"></p>
+              </div>
+              <div class="field">
+                <label class="field__label" for="contact-role" data-i18n="form.role">Cargo</label>
+                <input class="field__control" id="contact-role" name="role" type="text" autocomplete="organization-title" required data-validate aria-describedby="contact-role-error">
+                <p class="field__error" id="contact-role-error"></p>
+              </div>
+              <div class="field field--full">
+                <label class="field__label" for="contact-sphere" data-i18n="form.sphere">Esfera de governo</label>
+                <div class="select">
+                  <select class="field__control" id="contact-sphere" name="sphere" required data-validate aria-describedby="contact-sphere-error">
+                    <option value="" data-i18n="form.sphereSelect">Selecione uma opção</option>
+                    <option value="municipal" data-i18n="form.sphereMunicipal">Municipal</option>
+                    <option value="state" data-i18n="form.sphereState">Estadual</option>
+                    <option value="national" data-i18n="form.sphereNational">Nacional / Federal</option>
+                    <option value="other" data-i18n="form.sphereOther">Outra instituição</option>
+                  </select>
+                  <svg class="icon" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+                </div>
+                <p class="field__error" id="contact-sphere-error"></p>
+              </div>
+              <div class="field field--full">
+                <label class="field__label" for="contact-message">
+                  <span data-i18n="form.message">Mensagem</span>
+                  <span class="field__optional" data-i18n="form.optional">(opcional)</span>
+                </label>
+                <textarea class="field__control" id="contact-message" name="message" rows="4" placeholder="Conte um pouco sobre os desafios de mobilidade da sua região." data-i18n-attr="placeholder:form.messagePlaceholder"></textarea>
+              </div>
+            </div>
+
+            <p class="form-status" role="status" aria-live="polite" data-form-status></p>
+
+            <div class="contact-form__footer">
+              <p class="contact-form__privacy" data-i18n="form.privacy">Seus dados serão usados apenas para retornarmos o contato.</p>
+              <button class="btn btn--primary btn--lg" type="submit">
+                <span data-i18n="form.submit">Enviar solicitação</span>
+                <svg class="icon icon--arrow" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================================================================
+       Footer
+       ================================================================ -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__grid">
+        <div class="site-footer__brand">
+          <a class="brand" href="#top" aria-label="Movix — voltar ao início" data-i18n-attr="aria-label:brand.home">
+            <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true">
+              <rect class="brand__mark-bg" width="32" height="32" rx="9"/>
+              <path class="brand__mark-path" d="M9 22.5V10.5l7 7.5 7-7.5v12"/>
+              <circle class="brand__mark-node" cx="16" cy="18" r="2.8"/>
+            </svg>
+            <span>Movix</span>
+          </a>
+          <p class="site-footer__tagline" data-i18n="footer.tagline">Inteligência artificial para semáforos que se adaptam ao trânsito real.</p>
+        </div>
+
+        <nav aria-labelledby="footer-product">
+          <h2 class="site-footer__title" id="footer-product" data-i18n="footer.product">Produto</h2>
+          <ul class="site-footer__links">
+            <li><a href="#solution" data-i18n="nav.solution">Solução</a></li>
+            <li><a href="#how-it-works" data-i18n="nav.how">Como funciona</a></li>
+            <li><a href="#benefits" data-i18n="footer.benefits">Benefícios</a></li>
+            <li><a href="#licensing" data-i18n="nav.licensing">Licenciamento</a></li>
+          </ul>
+        </nav>
+
+        <nav aria-labelledby="footer-project">
+          <h2 class="site-footer__title" id="footer-project" data-i18n="footer.project">Projeto</h2>
+          <ul class="site-footer__links">
+            <li><a href="#vision" data-i18n="nav.vision">Visão</a></li>
+            <li><a href="#roadmap" data-i18n="footer.roadmap">Roadmap</a></li>
+            <li><a href="#faq" data-i18n="nav.faq">FAQ</a></li>
+            <li><a href="#contact" data-i18n="footer.contact">Contato</a></li>
+          </ul>
+        </nav>
+
+        <nav aria-labelledby="footer-access">
+          <h2 class="site-footer__title" id="footer-access" data-i18n="footer.access">Acesso</h2>
+          <ul class="site-footer__links">
+            <li><a href="login.html" data-i18n="footer.login">Entrar na plataforma</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="site-footer__bottom">
+        <p>© <span data-current-year>2026</span> Movix. <span data-i18n="footer.rights">Todos os direitos reservados.</span></p>
+        <p data-i18n="footer.academic">Projeto acadêmico em desenvolvimento.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

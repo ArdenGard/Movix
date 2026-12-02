@@ -1,0 +1,7 @@
+<!-- Movix — provisional logo (mark + wordmark). Uses Manrope 800 when available. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 32" role="img" aria-label="Movix">
+  <rect width="32" height="32" rx="9" fill="#2BD4A0"/>
+  <path d="M9 22.5V10.5l7 7.5 7-7.5v12" fill="none" stroke="#03261B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="16" cy="18" r="2.8" fill="#F5B83D" stroke="#03261B" stroke-width="1.4"/>
+  <text x="42" y="24" font-family="Manrope, Inter, Segoe UI, Arial, sans-serif" font-size="23" font-weight="800" letter-spacing="-0.8" fill="#E8EDF6">Movix</text>
+</svg>

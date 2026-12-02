@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Valores usados so onde o OSM nao informa: 50 km/h nas avenidas e 40 km/h nas alcas. -->
+<types>
+    <type id="highway.primary" priority="12" numLanes="2" speed="13.89"/>
+    <type id="highway.primary_link" priority="11" numLanes="1" speed="11.11" oneway="true"/>
+    <type id="highway.secondary" priority="10" numLanes="2" speed="13.89"/>
+    <type id="highway.secondary_link" priority="9" numLanes="1" speed="11.11" oneway="true"/>
+</types>

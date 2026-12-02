@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Enquadra o SUMO-GUI no cruzamento da Nove de Julho x Latorre (entre os dois nos centrais). -->
+<viewsettings>
+    <scheme name="real world"/>
+    <viewport zoom="200" x="578.69" y="315.10"/>
+    <delay value="0"/>
+</viewsettings>

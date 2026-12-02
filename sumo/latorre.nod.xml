@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- As pistas da Latorre ficam a ~12 m uma da outra: cada par de pontos em que elas cruzam uma
+     pista da Nove de Julho vira um no so (sentido norte: 265482327 e 265482328; sentido sul:
+     265482329 e 265482330). -->
+<nodes>
+    <join nodes="265482327 265482328"/>
+    <join nodes="265482329 265482330"/>
+</nodes>

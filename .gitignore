@@ -1,0 +1,8 @@
+target/
+runs/
+.idea/
+*.iml
+.vscode/
+.claude/
+.env
+.env.*

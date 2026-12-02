@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    Av. Humberto Cereser x Av. Jose Mezzalira, Caxambu, Jundiai-SP (no OSM 3643498083).
+    Rumos reais dos bracos: leste 70, oeste 275, Mezzalira 157 graus. Bracos de 300 m.
+    O ponto *p marca o inicio da faixa de conversao, de 50 m (comprimento suposto).
+-->
+<nodes>
+    <node id="C" x="0" y="0" type="traffic_light" tl="C"/>
+    <node id="E" x="281.91" y="102.61" type="priority"/>
+    <node id="Ep" x="58.26" y="21.21" type="priority"/>
+    <node id="W" x="-298.86" y="26.15" type="priority"/>
+    <node id="Wp" x="-65.75" y="5.75" type="priority"/>
+    <node id="M" x="117.22" y="-276.15" type="priority"/>
+</nodes>

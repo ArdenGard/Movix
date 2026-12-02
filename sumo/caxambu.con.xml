@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    Faixa da direita em frente e da esquerda para conversao, conforme o lado da Mezzalira.
+    A faixa 1 de C_W nao continua em W_down: quem entra nela precisa mudar para a faixa 0.
+-->
+<connections>
+    <connection from="E_up" to="E_C" fromLane="0" toLane="0"/>
+    <connection from="E_up" to="E_C" fromLane="0" toLane="1"/>
+    <connection from="W_up" to="W_C" fromLane="0" toLane="0"/>
+    <connection from="W_up" to="W_C" fromLane="0" toLane="1"/>
+    <connection from="E_C" to="C_W" fromLane="0" toLane="0"/>
+    <connection from="E_C" to="C_M" fromLane="1" toLane="0"/>
+    <connection from="W_C" to="C_M" fromLane="0" toLane="0"/>
+    <connection from="W_C" to="C_E" fromLane="1" toLane="0"/>
+    <connection from="M_C" to="C_E" fromLane="0" toLane="0"/>
+    <connection from="M_C" to="C_W" fromLane="0" toLane="1"/>
+    <connection from="C_W" to="W_down" fromLane="0" toLane="0"/>
+</connections>

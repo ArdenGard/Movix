@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Conversoes proibidas no OSM (relacoes 18447114 e 19868349). O importador as perde quando
+     os pontos sao juntados, entao elas sao removidas aqui: Latorre oeste para Nove de Julho sul
+     e Nove de Julho sul para Latorre leste. -->
+<connections>
+    <delete from="1305625159#2" to="23726855#0"/>
+    <delete from="1344483754#3" to="32670784#0"/>
+</connections>

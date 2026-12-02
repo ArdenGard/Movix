@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Enquadra o SUMO-GUI no cruzamento do Caxambu (no C da rede). -->
+<viewsettings>
+    <scheme name="real world"/>
+    <viewport zoom="250" x="298.86" y="276.15"/>
+    <delay value="0"/>
+</viewsettings>

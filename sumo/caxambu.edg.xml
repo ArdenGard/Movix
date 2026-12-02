@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    Limites do OpenStreetMap: Cereser 60 km/h, Mezzalira 70 km/h. Uma faixa por sentido.
+    C_W tem uma faixa de aceleracao (suposta) para a conversao a esquerda da Mezzalira entrar
+    sem cruzar o sentido Centro, que a prefeitura informa ficar livre em todas as fases.
+-->
+<edges>
+    <edge id="E_up" from="E" to="Ep" numLanes="1" speed="16.67"/>
+    <edge id="E_C" from="Ep" to="C" numLanes="2" speed="16.67"/>
+    <edge id="W_up" from="W" to="Wp" numLanes="1" speed="16.67"/>
+    <edge id="W_C" from="Wp" to="C" numLanes="2" speed="16.67"/>
+    <edge id="M_C" from="M" to="C" numLanes="1" speed="19.44"/>
+    <edge id="C_E" from="C" to="E" numLanes="1" speed="16.67"/>
+    <edge id="C_W" from="C" to="Wp" numLanes="2" speed="16.67"/>
+    <edge id="W_down" from="Wp" to="W" numLanes="1" speed="16.67"/>
+    <edge id="C_M" from="C" to="M" numLanes="1" speed="19.44"/>
+</edges>
